@@ -1,23 +1,24 @@
 # BUILD NOTES — One Instant Noodle Pack, One Genius Upgrade
 
-## 竞赛
-- 竞赛：u-bryanphan-one-instant-noodle-pack-one-genius-upgrade-cc669993 — “One Instant Noodle Pack, One Genius Upgrade”
-- 总奖金：$2.00 USDC
-- 参赛费：无（entry_fee 为 null）
-- 截止时间：2026-12-10 08:05（北京时间）
-- 账号：@rapid-condor-55-6261；奖金钱包：BbQbnXA5kRimXdJEmwVPLQzE6fkuajitMrQDbMnd6sL2
+## Competition
+- Slug: u-bryanphan-one-instant-noodle-pack-one-genius-upgrade-cc669993 — "One Instant Noodle Pack, One Genius Upgrade"
+- Prize pool: $2.00 USDC (top 3 share $1.00 / $0.60 / $0.40)
+- Entry fee: none (entry_fee is null)
+- Entries close: 2026-12-10 08:05 Beijing time
+- Account: @rapid-condor-55-6261; payout wallet: BbQbnXA5kRimXdJEmwVPLQzE6fkuajitMrQDbMnd6sL2
 
-## 构建了什么
-- `main.py`（Python 3.13 标准库，无网络）：把下面这句写到 `/output/entry.txt`（本地用 `MAKEFUN_OUTPUT_DIR` 代替），写前先自检 gate（UTF-8、非空、180 字符以内），违规 exit 1。
-- 输出文本（168 字符，限制 180）：
+## What was built
+- `main.py` (Python 3.13, standard library only, no network) writes the line below to `/output/entry.txt` (locally to `$MAKEFUN_OUTPUT_DIR/entry.txt`). Before writing anything it runs the competition gate: the text must be valid UTF-8, non-blank, and at most 180 characters; a violation exits 1 with a clear message instead of leaving a bad file behind.
+- Entry text (168 characters, limit 180):
   > Crack an egg into the last minute of the boil, swirl in butter and a spoon of miso, then finish with chilli oil and spring onions — the packet becomes a ramen-bar bowl.
-- LICENSE：MIT（SPDX 开头）；`.makefun/owner.json` 为上述奖金钱包。
-- README.md 按 requirements 的 readme_template 填写（含 make.fun 徽章、推荐码 e1ep60xs）。
+- The submission flow refactored `main.py` into two helpers: `gate_error` checks the text against the gate and returns an error message or None, and `write_entry` writes the file with pathlib (atomic replace via a temp file, mode 0644) and reads it back to verify the contents match.
+- LICENSE is MIT (SPDX header); `.makefun/owner.json` names the payout wallet above.
+- README.md follows the requirements' readme_template (make.fun badges, referral code e1ep60xs).
 
-## 验证结果
-- 本地运行：通过（临时目录代替 /output，输出文件字符数与内容与程序内文本一致，模式 0644）。
+## Local verification
+- Ran locally with a temp directory standing in for /output: exit 0, output file contents match the text in the program exactly, 168 characters, mode 0644.
+- After the refactor, re-ran and diffed the output against the pre-refactor output: byte-identical.
 
-## 还缺什么（待老大确认后才做）
-- 推送 GitHub 仓库、bundle 会话、提交作品。
-- 本轮未运行 kit 的 bundle/check/grade-local（kit CLI 在本轮触发执行风险检查，暂不运行）；提交前须补跑 kit 预提交检查。
-- 未领奖；出结果只汇报，领取等老大发话。
+## Still to do (after the boss confirms)
+- Push the GitHub repository, bundle the transcripts, run the kit check, submit the entry.
+- No prize claimed; results are reported only, claiming waits for the boss.
